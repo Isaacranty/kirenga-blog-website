@@ -1,0 +1,11 @@
+[
+  {
+    "advertiser": "Example Business",
+    "slot": "top",
+    "image": "ads/example.png",
+    "link": "https://example.com",
+    "alt": "Example Business advert",
+    "start": "2000-01-01",
+    "end": "2000-01-31"
+  }
+]
