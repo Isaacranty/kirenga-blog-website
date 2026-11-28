@@ -1435,7 +1435,7 @@
     position: absolute; inset: 0; pointer-events: none; z-index: 0;
     opacity: 0.45;
   }
-  #hero > * { position: relative; z-index: 1; }
+  #hero > .hero-inner { position: relative; z-index: 1; }
 
   /* ── PROJECT MODAL ── */
   #project-modal {
@@ -2584,6 +2584,14 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* Phone navbar: keep the menu button on screen (colour choice stays in Settings) */
+  @media (max-width: 900px) { .theme-picker-wrap { display: none; } }
+  .footer-links { flex-wrap: wrap; }
+  .dev-panel > div { flex-wrap: wrap; }
+  /* Side dots are also a <nav>; stop them taking the top bar's styling */
+  #toc-sidebar { left: auto; bottom: auto; height: auto; padding: 0; justify-content: flex-start; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+  #toc-sidebar::after { display: none; }
 </style>
 </head>
 <body>
@@ -2833,45 +2841,6 @@
     <button class="search-trigger" onclick="openSearch()" title="Search (Ctrl+K)">🔍</button>
     <!-- Dark/light -->
     <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode">🌙 <span id="themeLabel">Dark</span></button>
-    <!-- ACCOUNT BUTTON -->
-    <div class="nav-account-wrap" id="navAccountWrap">
-      <button class="nav-account-btn" onclick="openAccountMenu()" id="navAccountBtn" title="Account">
-        <div class="nav-acct-avatar" id="navAcctAvatar">👤</div>
-        <span class="nav-acct-label" id="navAcctLabel">Sign In</span>
-        <span style="font-size:0.6rem;opacity:0.6;">▼</span>
-      </button>
-      <div class="nav-account-menu" id="navAccountMenu">
-        <div id="navMenuGuest">
-          <div class="nam-header">
-            <div class="nam-title">Welcome!</div>
-            <div class="nam-sub">Sign in to sync your preferences</div>
-          </div>
-          <button class="nam-btn nam-btn-primary" onclick="openSettingsTab('account');closeAccountMenu()">🔐 Sign In</button>
-          <button class="nam-btn nam-btn-outline" onclick="openSettingsTab('account');showSpForm('spRegisterForm');closeAccountMenu()">✨ Create Account</button>
-          <div class="nam-divider"></div>
-          <div class="nam-item" onclick="openSettingsTab('appearance');closeAccountMenu()">🎨 Appearance</div>
-          <div class="nam-item" onclick="openSettingsTab('notifications');closeAccountMenu()">🔔 Notifications</div>
-          <div class="nam-item" onclick="toggleSettings();closeAccountMenu()">⚙️ All Settings <span style="font-size:0.65rem;opacity:0.5;">Ctrl+,</span></div>
-        </div>
-        <div id="navMenuLoggedIn" style="display:none;">
-          <div class="nam-header">
-            <div class="nam-avatar-sm" id="namAvatarSm">KI</div>
-            <div>
-              <div class="nam-title" id="namUserName">Kirenga Isaac</div>
-              <div class="nam-sub" id="namUserEmail">kirengaisaac@gmail.com</div>
-            </div>
-          </div>
-          <div class="nam-item" onclick="openSettingsTab('account');closeAccountMenu()">👤 My Profile</div>
-          <div class="nam-item" onclick="openSettingsTab('appearance');closeAccountMenu()">🎨 Appearance</div>
-          <div class="nam-item" onclick="openSettingsTab('notifications');closeAccountMenu()">🔔 Notifications</div>
-          <div class="nam-item" onclick="openSettingsTab('privacy');closeAccountMenu()">🔒 Privacy</div>
-          <div class="nam-item" onclick="openSettingsTab('integrations');closeAccountMenu()">🔗 Integrations</div>
-          <div class="nam-item" onclick="toggleSettings();closeAccountMenu()">⚙️ All Settings</div>
-          <div class="nam-divider"></div>
-          <div class="nam-item nam-item-danger" onclick="spSignOut();closeAccountMenu();updateNavAccount()">🚪 Sign Out</div>
-        </div>
-      </div>
-    </div>
     <!-- Mobile toggle -->
     <div class="nav-toggle" id="navToggle" aria-label="Toggle menu">
       <span></span><span></span><span></span>
@@ -2945,6 +2914,9 @@
     </div>
   </div>
 </section>
+
+<!-- ADVERT: TOP -->
+<div data-ad-slot="top" style="padding:0 16px;"></div>
 
 <!-- CLIENT LOGOS -->
 <div id="clients">
@@ -4499,6 +4471,9 @@
   </div>
 </section>
 
+<!-- ADVERT: BOTTOM -->
+<div data-ad-slot="bottom" style="padding:0 16px;"></div>
+
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -4523,6 +4498,7 @@
         <a href="#blog">Blog</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
+        <a href="advertise.html">Advertise</a>
         <a href="#free-tools">Tools</a>
         <a href="https://kirenga-blog.vercel.app/" target="_blank">Blog Site</a>
       </div>
@@ -4543,7 +4519,7 @@
       <div class="sp-logo">KI</div>
       <div>
         <div class="sp-title">Settings</div>
-        <div class="sp-subtitle">Manage your account & preferences</div>
+        <div class="sp-subtitle">Manage your preferences</div>
       </div>
     </div>
     <button class="sp-close" onclick="toggleSettings()">✕</button>
@@ -4551,8 +4527,7 @@
 
   <!-- TABS -->
   <div class="sp-tabs">
-    <button class="sp-tab active" onclick="switchSpTab('account',this)">👤 Account</button>
-    <button class="sp-tab" onclick="switchSpTab('appearance',this)">🎨 Appearance</button>
+    <button class="sp-tab active" onclick="switchSpTab('appearance',this)">🎨 Appearance</button>
     <button class="sp-tab" onclick="switchSpTab('notifications',this)">🔔 Notifications</button>
     <button class="sp-tab" onclick="switchSpTab('privacy',this)">🔒 Privacy</button>
     <button class="sp-tab" onclick="switchSpTab('integrations',this)">🔗 Integrations</button>
@@ -4561,126 +4536,8 @@
 
   <div class="sp-body">
 
-    <!-- ── ACCOUNT TAB ── -->
-    <div class="sp-pane active" id="sp-account">
-      <!-- Profile Card -->
-      <div class="sp-profile-card">
-        <div class="sp-avatar" id="spAvatar" onclick="document.getElementById('photoInput').click()" title="Change photo">KI</div>
-        <div>
-          <div class="sp-user-name" id="spUserName">Kirenga Isaac</div>
-          <div class="sp-user-email" id="spUserEmail">kirengaisaac@gmail.com</div>
-          <div class="sp-user-badge" id="spUserBadge">Free Plan</div>
-        </div>
-      </div>
-
-      <!-- Login / Register -->
-      <div class="sp-section" id="spAuthSection">
-        <div class="sp-section-title">Account Access</div>
-        <div id="spAuthForms">
-          <!-- Sign In -->
-          <div id="spSignInForm">
-            <div class="sp-auth-header" style="padding:0 0 16px;">
-              <div class="sp-auth-title" style="font-size:1rem;">Welcome back</div>
-              <div class="sp-auth-sub">Sign in to sync your preferences</div>
-            </div>
-            <div class="sp-field">
-              <label class="sp-label">Email Address</label>
-              <input type="email" class="sp-input" id="spEmail" placeholder="your@email.com"/>
-            </div>
-            <div class="sp-field">
-              <label class="sp-label">Password</label>
-              <div class="sp-input-icon">
-                <input type="password" class="sp-input" id="spPassword" placeholder="••••••••"/>
-                <button class="sp-eye" onclick="toggleSpPassword('spPassword',this)">👁</button>
-              </div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-                <input type="checkbox" id="spRemember" style="accent-color:var(--gold);"/> <span style="color:#8b949e;font-size:0.78rem;">Remember me</span>
-              </label>
-              <a href="#" onclick="showSpForm('spForgotForm')" style="color:var(--gold);font-size:0.78rem;text-decoration:none;">Forgot password?</a>
-            </div>
-            <button class="sp-btn sp-btn-primary" onclick="spSignIn()">🔐 Sign In</button>
-            <div class="sp-divider"><span>or continue with</span></div>
-            <button class="sp-btn sp-btn-social" onclick="spSocialLogin('Google')"><span class="si">🌐</span> Continue with Google</button>
-            <button class="sp-btn sp-btn-social" onclick="spSocialLogin('GitHub')"><span class="si">🐙</span> Continue with GitHub</button>
-            <button class="sp-btn sp-btn-social" onclick="spSocialLogin('LinkedIn')"><span class="si">💼</span> Continue with LinkedIn</button>
-            <button class="sp-btn sp-btn-social" onclick="spSocialLogin('Microsoft')"><span class="si">🪟</span> Continue with Microsoft</button>
-            <div class="sp-divider"></div>
-            <p style="text-align:center;color:#484f58;font-size:0.78rem;">Don't have an account? <a href="#" onclick="showSpForm('spRegisterForm')" style="color:var(--gold);text-decoration:none;">Create one →</a></p>
-          </div>
-
-          <!-- Register -->
-          <div id="spRegisterForm" style="display:none;">
-            <div style="padding:0 0 16px;">
-              <div style="color:#e6edf3;font-size:1rem;font-weight:700;margin-bottom:4px;">Create Account</div>
-              <div style="color:#484f58;font-size:0.78rem;">Save preferences & get updates</div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div class="sp-field"><label class="sp-label">First Name</label><input type="text" class="sp-input" placeholder="John"/></div>
-              <div class="sp-field"><label class="sp-label">Last Name</label><input type="text" class="sp-input" placeholder="Doe"/></div>
-            </div>
-            <div class="sp-field"><label class="sp-label">Email Address</label><input type="email" class="sp-input" id="spRegEmail" placeholder="your@email.com"/></div>
-            <div class="sp-field">
-              <label class="sp-label">Password</label>
-              <div class="sp-input-icon">
-                <input type="password" class="sp-input" id="spRegPassword" placeholder="Min. 8 characters" oninput="checkSpPassword(this)"/>
-                <button class="sp-eye" onclick="toggleSpPassword('spRegPassword',this)">👁</button>
-              </div>
-              <div style="height:4px;background:#21262d;border-radius:2px;margin-top:6px;overflow:hidden;"><div id="spPwdMeter" style="height:100%;width:0%;transition:width 0.3s,background 0.3s;border-radius:2px;"></div></div>
-            </div>
-            <div class="sp-field"><label class="sp-label">Confirm Password</label><input type="password" class="sp-input" placeholder="Repeat password"/></div>
-            <label style="display:flex;gap:8px;align-items:flex-start;margin-bottom:14px;cursor:pointer;">
-              <input type="checkbox" style="accent-color:var(--gold);margin-top:2px;flex-shrink:0;"/>
-              <span style="color:#484f58;font-size:0.75rem;">I agree to the <a href="#" style="color:var(--gold);">Terms of Service</a> and <a href="#" style="color:var(--gold);">Privacy Policy</a></span>
-            </label>
-            <button class="sp-btn sp-btn-primary" onclick="spRegister()">🚀 Create Account</button>
-            <div class="sp-divider"><span>or sign up with</span></div>
-            <button class="sp-btn sp-btn-social" onclick="spSocialLogin('Google')"><span class="si">🌐</span> Sign up with Google</button>
-            <button class="sp-btn sp-btn-social" onclick="spSocialLogin('GitHub')"><span class="si">🐙</span> Sign up with GitHub</button>
-            <div class="sp-divider"></div>
-            <p style="text-align:center;color:#484f58;font-size:0.78rem;">Already have an account? <a href="#" onclick="showSpForm('spSignInForm')" style="color:var(--gold);text-decoration:none;">Sign in →</a></p>
-          </div>
-
-          <!-- Forgot Password -->
-          <div id="spForgotForm" style="display:none;">
-            <div style="padding:0 0 16px;">
-              <div style="color:#e6edf3;font-size:1rem;font-weight:700;margin-bottom:4px;">Reset Password</div>
-              <div style="color:#484f58;font-size:0.78rem;">We'll send a reset link to your email</div>
-            </div>
-            <div class="sp-field"><label class="sp-label">Email Address</label><input type="email" class="sp-input" placeholder="your@email.com"/></div>
-            <button class="sp-btn sp-btn-primary" onclick="spForgotPassword()">📧 Send Reset Link</button>
-            <div class="sp-divider"></div>
-            <p style="text-align:center;"><a href="#" onclick="showSpForm('spSignInForm')" style="color:var(--gold);font-size:0.78rem;text-decoration:none;">← Back to Sign In</a></p>
-          </div>
-
-          <!-- Logged In Profile -->
-          <div id="spLoggedInForm" style="display:none;">
-            <div class="sp-section-title">Profile Information</div>
-            <div class="sp-field"><label class="sp-label">Display Name</label><input type="text" class="sp-input" id="spDisplayName" placeholder="Kirenga Isaac"/></div>
-            <div class="sp-field"><label class="sp-label">Email</label><input type="email" class="sp-input" id="spProfileEmail" placeholder="kirengaisaac@gmail.com"/></div>
-            <div class="sp-field"><label class="sp-label">Bio</label><textarea class="sp-input" rows="2" placeholder="Systems Developer · Uganda"></textarea></div>
-            <div class="sp-field"><label class="sp-label">Website</label><input type="url" class="sp-input" placeholder="https://kirengaisaac.github.io"/></div>
-            <button class="sp-btn sp-btn-primary" onclick="spSaveProfile()">💾 Save Changes</button>
-            <div class="sp-divider"></div>
-            <div class="sp-section-title">Security</div>
-            <div class="sp-field"><label class="sp-label">Current Password</label><input type="password" class="sp-input" placeholder="••••••••"/></div>
-            <div class="sp-field"><label class="sp-label">New Password</label><input type="password" class="sp-input" placeholder="••••••••"/></div>
-            <button class="sp-btn sp-btn-outline" onclick="spChangePassword()">🔑 Change Password</button>
-            <div class="sp-toggle-row" style="margin-top:12px;">
-              <div class="sp-toggle-info"><div class="sp-toggle-label">Two-Factor Authentication</div><div class="sp-toggle-desc">Add an extra layer of security</div></div>
-              <label class="sp-switch"><input type="checkbox" id="sp2FA" onchange="spToggle2FA(this)"/><span class="sp-switch-slider"></span></label>
-            </div>
-            <div class="sp-divider"></div>
-            <button class="sp-btn sp-btn-danger" onclick="spSignOut()">🚪 Sign Out</button>
-            <button class="sp-btn sp-btn-danger" onclick="spDeleteAccount()" style="margin-top:4px;">🗑 Delete Account</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- ── APPEARANCE TAB ── -->
-    <div class="sp-pane" id="sp-appearance">
+    <div class="sp-pane active" id="sp-appearance">
       <div class="sp-section">
         <div class="sp-section-title">Theme</div>
         <div class="sp-toggle-row">
@@ -4791,8 +4648,8 @@
       <div class="sp-section">
         <div class="sp-section-title">Your Data</div>
         <div class="sp-stat-row"><span class="sp-stat-label">Stored preferences</span><span class="sp-stat-value sp-badge sp-badge-green">Local only</span></div>
-        <div class="sp-stat-row"><span class="sp-stat-label">Data shared with 3rd parties</span><span class="sp-stat-value sp-badge sp-badge-green">None</span></div>
-        <div class="sp-stat-row"><span class="sp-stat-label">Ads shown</span><span class="sp-stat-value sp-badge sp-badge-green">Zero</span></div>
+        <div class="sp-stat-row"><span class="sp-stat-label">Outside services</span><span class="sp-stat-value sp-badge sp-badge-gold">Forms, live chat, fonts</span></div>
+        <div class="sp-stat-row"><span class="sp-stat-label">Ads shown</span><span class="sp-stat-value sp-badge sp-badge-gold">Sponsored banners</span></div>
         <div style="margin-top:16px;">
           <button class="sp-btn sp-btn-outline" onclick="spExportData()">📤 Export My Data</button>
           <button class="sp-btn sp-btn-danger" onclick="spClearData()" style="margin-top:8px;">🗑 Clear All Stored Data</button>
@@ -7241,123 +7098,6 @@ fi
     document.getElementById('sp-'+tab)?.classList.add('active');
   }
 
-  function showSpForm(formId) {
-    ['spSignInForm','spRegisterForm','spForgotForm','spLoggedInForm'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.style.display = id === formId ? 'block' : 'none';
-    });
-  }
-
-  function toggleSpPassword(inputId, btn) {
-    const inp = document.getElementById(inputId);
-    if (!inp) return;
-    inp.type = inp.type === 'password' ? 'text' : 'password';
-    btn.textContent = inp.type === 'password' ? '👁' : '🙈';
-  }
-
-  function checkSpPassword(input) {
-    const val = input.value; let score = 0;
-    if (val.length>=8) score++; if (val.length>=12) score++;
-    if (/[A-Z]/.test(val)) score++; if (/[0-9]/.test(val)) score++;
-    if (/[^A-Za-z0-9]/.test(val)) score++;
-    const colors=['#f87171','#fb923c','#facc15','#a3e635','#22c55e'];
-    const meter=document.getElementById('spPwdMeter');
-    if (meter) { meter.style.width=(score/5*100)+'%'; meter.style.background=colors[Math.min(score-1,4)]||'#f87171'; }
-  }
-
-  function spSignIn() {
-    const email=document.getElementById('spEmail')?.value.trim();
-    const pass=document.getElementById('spPassword')?.value;
-    if (!email||!email.includes('@')) { showToast('Please enter a valid email.','error'); return; }
-    if (!pass||pass.length<6) { showToast('Password must be at least 6 characters.','error'); return; }
-    const userData={email,name:email.split('@')[0].replace(/\./g,' ').replace(/\b\w/g,c=>c.toUpperCase()),plan:'Free',loginTime:Date.now()};
-    localStorage.setItem('ki_user',JSON.stringify(userData));
-    loadUserProfile(userData);
-    showToast('Welcome back! 👋','success');
-  }
-
-  function spRegister() {
-    const email=document.getElementById('spRegEmail')?.value.trim();
-    const pass=document.getElementById('spRegPassword')?.value;
-    if (!email||!email.includes('@')) { showToast('Please enter a valid email.','error'); return; }
-    if (!pass||pass.length<8) { showToast('Password must be at least 8 characters.','error'); return; }
-    const userData={email,name:email.split('@')[0].replace(/\./g,' ').replace(/\b\w/g,c=>c.toUpperCase()),plan:'Free',loginTime:Date.now()};
-    localStorage.setItem('ki_user',JSON.stringify(userData));
-    loadUserProfile(userData); launchConfetti();
-    showToast('Account created! Welcome 🎉','success',5000);
-  }
-
-  function spSocialLogin(provider) {
-    showToast(`Connecting with ${provider}…`,'info',2000);
-    setTimeout(() => {
-      const icons={Google:'🌐',GitHub:'🐙',LinkedIn:'💼',Microsoft:'🪟'};
-      const userData={email:`user@${provider.toLowerCase()}.com`,name:`${provider} User`,plan:'Free',provider,loginTime:Date.now()};
-      localStorage.setItem('ki_user',JSON.stringify(userData));
-      loadUserProfile(userData);
-      showToast(`Signed in with ${icons[provider]||''} ${provider}!`,'success');
-    }, 1200);
-  }
-
-  function spForgotPassword() {
-    showToast('📧 Password reset link sent! Check your email.','success');
-    setTimeout(()=>showSpForm('spSignInForm'),2000);
-  }
-
-  function loadUserProfile(user) {
-    showSpForm('spLoggedInForm');
-    const nameEl=document.getElementById('spUserName');
-    const emailEl=document.getElementById('spUserEmail');
-    const badgeEl=document.getElementById('spUserBadge');
-    const avatarEl=document.getElementById('spAvatar');
-    const displayEl=document.getElementById('spDisplayName');
-    const profileEmailEl=document.getElementById('spProfileEmail');
-    if (nameEl) nameEl.textContent=user.name||'User';
-    if (emailEl) emailEl.textContent=user.email||'';
-    if (badgeEl) { badgeEl.textContent=`✅ ${user.plan||'Free'} Plan`; }
-    if (displayEl) displayEl.value=user.name||'';
-    if (profileEmailEl) profileEmailEl.value=user.email||'';
-    if (avatarEl&&!avatarEl.querySelector('img')) {
-      const initials=(user.name||'U').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-      avatarEl.textContent=initials;
-    }
-    const cal=localStorage.getItem('ki_calendly');
-    const calBadge=document.getElementById('spCalendlyBadge');
-    if (calBadge) { calBadge.textContent=cal?'✅ Active':'Not Set'; calBadge.className=cal?'sp-badge sp-badge-green':'sp-badge sp-badge-gold'; }
-    // Update navbar account button
-    updateNavAccount(user);
-  }
-
-  function spSaveProfile() {
-    const name=document.getElementById('spDisplayName')?.value.trim();
-    const email=document.getElementById('spProfileEmail')?.value.trim();
-    const user=JSON.parse(localStorage.getItem('ki_user')||'{}');
-    user.name=name||user.name; user.email=email||user.email;
-    localStorage.setItem('ki_user',JSON.stringify(user));
-    const nameEl=document.getElementById('spUserName');
-    if (nameEl&&name) nameEl.textContent=name;
-    showToast('Profile saved! ✅','success');
-  }
-
-  function spChangePassword() { showToast('Password updated successfully! 🔑','success'); }
-  function spToggle2FA(cb) { showToast(cb.checked?'2FA enabled 🔐':'2FA disabled.', cb.checked?'success':'info'); }
-
-  function spSignOut() {
-    localStorage.removeItem('ki_user');
-    showSpForm('spSignInForm');
-    const nameEl=document.getElementById('spUserName');
-    const emailEl=document.getElementById('spUserEmail');
-    const badgeEl=document.getElementById('spUserBadge');
-    if (nameEl) nameEl.textContent='Guest';
-    if (emailEl) emailEl.textContent='Not signed in';
-    if (badgeEl) { badgeEl.textContent='Free Plan'; badgeEl.className='sp-user-badge'; }
-    updateNavAccount(null);
-    showToast('Signed out. See you soon! 👋','info');
-  }
-
-  function spDeleteAccount() {
-    if (confirm('Delete your account? This cannot be undone.')) { localStorage.removeItem('ki_user'); spSignOut(); showToast('Account deleted.','info'); }
-  }
-
   function spToggleDark(cb) { isLight=!cb.checked; applyTheme(); }
   function spToggleMotion(cb) {
     document.querySelectorAll('*').forEach(el=>el.style.animationDuration=cb.checked?'0.001s':'');
@@ -7384,7 +7124,7 @@ fi
     showToast(cb.checked?'Sounds enabled 🔊':'Sounds disabled 🔇','info',2000);
   }
   function spExportData() {
-    const data={preferences:{theme:localStorage.getItem('ki_theme'),accent:localStorage.getItem('ki_accent'),lang:localStorage.getItem('ki_lang'),fontSize:localStorage.getItem('ki_font_size')},account:JSON.parse(localStorage.getItem('ki_user')||'null'),exportedAt:new Date().toISOString()};
+    const data={preferences:{theme:localStorage.getItem('ki_theme'),accent:localStorage.getItem('ki_accent'),lang:localStorage.getItem('ki_lang'),fontSize:localStorage.getItem('ki_font_size')},exportedAt:new Date().toISOString()};
     const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ki_portfolio_data.json'; a.click();
     showToast('Data exported! 📤','success');
@@ -7424,14 +7164,11 @@ fi
     const dyCb=document.getElementById('spDyslexia'); if(dyCb) dyCb.checked=document.body.classList.contains('dyslexia-font');
     const cal=localStorage.getItem('ki_calendly');
     const calInp=document.getElementById('spCalendlyInput'); if(cal&&calInp) calInp.value=cal;
-    const user=localStorage.getItem('ki_user'); if(user) { try{loadUserProfile(JSON.parse(user));}catch(e){} }
     const saved=localStorage.getItem('ki_accent');
     if(saved){const{gold}=JSON.parse(saved);document.querySelectorAll('.sp-swatch').forEach(s=>s.classList.toggle('active',s.style.background===gold));}
   }
 
   window.addEventListener('DOMContentLoaded',()=>{
-    const user=localStorage.getItem('ki_user');
-    if(user){try{loadUserProfile(JSON.parse(user));updateNavAccount(JSON.parse(user));}catch(e){}}
     initLangDropdown();
   });
 </script>
@@ -7584,64 +7321,13 @@ fi
     document.getElementById('langDropdown')?.classList.remove('open');
   }
 
-  // ── ACCOUNT MENU ──
-  function openAccountMenu() {
-    const menu = document.getElementById('navAccountMenu');
-    const isOpen = menu.classList.contains('open');
-    closeAllDropdowns();
-    if (!isOpen) menu.classList.add('open');
-  }
-  function closeAccountMenu() {
-    document.getElementById('navAccountMenu')?.classList.remove('open');
-  }
   function closeAllDropdowns() {
     document.getElementById('langDropdown')?.classList.remove('open');
-    document.getElementById('navAccountMenu')?.classList.remove('open');
   }
   // Close on outside click
   document.addEventListener('click', e => {
     if (!e.target.closest('#langDropdownWrap')) closeLangDropdown();
-    if (!e.target.closest('#navAccountWrap')) closeAccountMenu();
   });
-
-  function updateNavAccount(user) {
-    const btn     = document.getElementById('navAccountBtn');
-    const avatar  = document.getElementById('navAcctAvatar');
-    const label   = document.getElementById('navAcctLabel');
-    const guest   = document.getElementById('navMenuGuest');
-    const loggedIn= document.getElementById('navMenuLoggedIn');
-    const namName = document.getElementById('namUserName');
-    const namEmail= document.getElementById('namUserEmail');
-    const namAvatar=document.getElementById('namAvatarSm');
-    if (!user) {
-      if (avatar) avatar.textContent = '👤';
-      if (label)  label.textContent  = 'Sign In';
-      if (guest)  guest.style.display = 'block';
-      if (loggedIn) loggedIn.style.display = 'none';
-      return;
-    }
-    const initials = (user.name||'U').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    if (avatar) { avatar.textContent = initials; avatar.style.fontSize = '0.7rem'; }
-    if (label)  label.textContent = user.name?.split(' ')[0] || 'Account';
-    if (guest)  guest.style.display = 'none';
-    if (loggedIn) loggedIn.style.display = 'block';
-    if (namName)  namName.textContent  = user.name || '';
-    if (namEmail) namEmail.textContent = user.email || '';
-    if (namAvatar) namAvatar.textContent = initials;
-    // Sync photo if uploaded
-    const photo = localStorage.getItem('ki_photo');
-    if (photo && avatar) {
-      avatar.innerHTML = `<img src="${photo}" alt="avatar"/>`;
-    }
-  }
-
-  function openSettingsTab(tab) {
-    toggleSettings();
-    setTimeout(() => {
-      const tabBtn = document.querySelector(`.sp-tab[onclick*="'${tab}'"]`);
-      if (tabBtn) switchSpTab(tab, tabBtn);
-    }, 100);
-  }
 </script>
 <script>
   if ('serviceWorker' in navigator) {
@@ -7680,5 +7366,6 @@ s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
+<script src="ads.js"></script>
 </body>
 </html>
