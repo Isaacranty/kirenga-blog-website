@@ -2601,6 +2601,34 @@
   #toc-sidebar { left: auto; bottom: auto; height: auto; padding: 0; justify-content: flex-start; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
   #toc-sidebar::after { display: none; }
 </style>
+  <!-- ── SUPABASE DATABASE CONNECTIVITY ── -->
+  <script>
+    const SUPABASE_URL = 'https://mywqfsrpvybzezjyzelv.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_THFjkYFJDgHnHWqKGKpskQ_gpGBeIy8';
+
+    async function saveContactToSupabase(data) {
+      try {
+        await fetch(${SUPABASE_URL}/rest/v1/contact_messages, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': Bearer ,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            name: data.name || data.client_name || 'Portfolio Visitor',
+            email: data.email || data._replyto || '',
+            subject: data.service || data._subject || 'Portfolio Enquiry',
+            message: data.message || data.details || JSON.stringify(data)
+          })
+        });
+        console.log('✅ Contact message saved to Supabase contact_messages table');
+      } catch (e) {
+        console.warn('Supabase contact save error:', e);
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -6176,7 +6204,16 @@
     const succ = document.getElementById('reviewSuccess');
     btn.textContent = 'Submitting…'; btn.disabled = true;
     try {
-      const res = await fetch(form.action, {
+              // Save to Supabase DB in parallel
+        const formData = new FormData(form);
+        saveContactToSupabase({
+          name: formData.get('name') || formData.get('client_name') || 'Portfolio Client',
+          email: formData.get('email') || formData.get('_replyto') || '',
+          service: formData.get('service') || formData.get('_subject') || 'Project Enquiry',
+          message: formData.get('message') || formData.get('details') || ''
+        });
+
+        const res = await fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
         headers: { 'Accept': 'application/json' }
@@ -6266,7 +6303,16 @@
     if (honeypot && honeypot.value) return; // Silent bot rejection
     btn.textContent = '⏳ Sending…'; btn.disabled = true;
     try {
-      const res = await fetch(form.action, {
+              // Save to Supabase DB in parallel
+        const formData = new FormData(form);
+        saveContactToSupabase({
+          name: formData.get('name') || formData.get('client_name') || 'Portfolio Client',
+          email: formData.get('email') || formData.get('_replyto') || '',
+          service: formData.get('service') || formData.get('_subject') || 'Project Enquiry',
+          message: formData.get('message') || formData.get('details') || ''
+        });
+
+        const res = await fetch(form.action, {
         method: 'POST', body: new FormData(form),
         headers: { 'Accept': 'application/json' }
       });
