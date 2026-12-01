@@ -7707,7 +7707,7 @@ s0.parentNode.insertBefore(s1,s0);
     if (!overlay) return;
     overlay.hidden = false;
     document.querySelectorAll('.auth-modal').forEach(m => m.hidden = true);
-    const target = document.getElementById('auth-modal-' + panel);
+    const target = document.getElementById('modal-' + panel) || document.getElementById('auth-modal-' + panel);
     if (target) target.hidden = false;
     document.body.style.overflow = 'hidden';
   }
