@@ -7657,7 +7657,50 @@ s0.parentNode.insertBefore(s1,s0);
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  // Uses global SUPABASE_URL and SUPABASE_ANON_KEY
+    window.SUPABASE_URL = 'https://mywqfsrpvybzezjyzelv.supabase.co';
+  window.SUPABASE_ANON_KEY = 'sb_publishable_THFjkYFJDgHnHWqKGKpskQ_gpGBeIy8';
+  var SUPABASE_URL = window.SUPABASE_URL;
+  var SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY;
+
+  var SB = window.SB || {
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json'
+    },
+    async get(table, params = '') {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + table + (params ? '?' + params : ''), { headers: SB.headers });
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
+    },
+    async post(table, body) {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + table, {
+        method: 'POST', headers: SB.headers, body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
+    },
+    async patch(table, match, body) {
+      const query = Object.entries(match).map(([k, v]) => k + '=eq.' + encodeURIComponent(v)).join('&');
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?' + query, {
+        method: 'PATCH', headers: SB.headers, body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
+    },
+    async delete(table, match) {
+      const query = Object.entries(match).map(([k, v]) => k + '=eq.' + encodeURIComponent(v)).join('&');
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + table + '?' + query, {
+        method: 'DELETE', headers: SB.headers
+      });
+      if (!res.ok) throw new Error(await res.text());
+      return true;
+    }
+  };
+  window.SB = SB;
+
+  var DB = window.DB || {};
+  window.DB = DB;
   
   function showAuth(panel = 'login') {
     const overlay = document.getElementById('auth-overlay');
