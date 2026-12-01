@@ -7775,6 +7775,7 @@ if (sbAuth && sbAuth.auth) { sbAuth.auth.onAuthStateChange((event, session) => {
     }
   }, 0);
 });
+}
 
 /* ── Database calls that match the new rules ──────── */
 SB.post = async function (table, body) {
@@ -7878,5 +7879,3 @@ if (!ENABLED_PROVIDERS.length) {
 </script>
 </body>
 </html>
-
-}
