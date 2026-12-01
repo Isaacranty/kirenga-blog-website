@@ -2603,8 +2603,10 @@
 </style>
   <!-- ── SUPABASE DATABASE CONNECTIVITY ── -->
   <script>
-    const SUPABASE_URL = 'https://mywqfsrpvybzezjyzelv.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_THFjkYFJDgHnHWqKGKpskQ_gpGBeIy8';
+    window.SUPABASE_URL = 'https://mywqfsrpvybzezjyzelv.supabase.co';
+    window.SUPABASE_ANON_KEY = 'sb_publishable_THFjkYFJDgHnHWqKGKpskQ_gpGBeIy8';
+    var SUPABASE_URL = window.SUPABASE_URL;
+    var SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY;
 
         async function saveContactToSupabase(data) {
       try {
@@ -7655,8 +7657,7 @@ s0.parentNode.insertBefore(s1,s0);
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = 'https://mywqfsrpvybzezjyzelv.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_THFjkYFJDgHnHWqKGKpskQ_gpGBeIy8';
+  // Uses global SUPABASE_URL and SUPABASE_ANON_KEY
   
   function showAuth(panel = 'login') {
     const overlay = document.getElementById('auth-overlay');
