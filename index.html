@@ -7717,6 +7717,40 @@ s0.parentNode.insertBefore(s1,s0);
     document.body.style.overflow = '';
   }
   window.showAuth = showAuth;
+  let billingAnnual = false;
+  let selectedSignupPlan = 'free';
+
+  window.togglePw = function togglePw(id, btn) {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.type = input.type === 'text' ? 'password' : 'text';
+    btn.textContent = input.type === 'text' ? '🙈' : '👁️';
+  };
+
+  window.toggleBilling = function toggleBilling() {
+    billingAnnual = !billingAnnual;
+    const toggle = document.getElementById('billing-toggle');
+    if (toggle) toggle.classList.toggle('annual', billingAnnual);
+    document.querySelectorAll('.pricing-amount[data-monthly]').forEach(el => {
+      el.textContent = billingAnnual ? el.dataset.annual : el.dataset.monthly;
+    });
+  };
+
+  window.selectSignupPlan = function selectSignupPlan(card, plan) {
+    document.querySelectorAll('.signup-plan').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.sp-select').forEach(b => {
+      b.textContent = b.id === 'sp-' + plan ? '✓ Selected' : b.id.replace('sp-','').charAt(0).toUpperCase() + b.id.replace('sp-','').slice(1);
+      b.classList.toggle('active', b.id === 'sp-' + plan);
+    });
+    if (card) card.classList.add('selected');
+    const selBtn = document.getElementById('sp-' + plan);
+    if (selBtn) { selBtn.textContent = '✓ Selected'; selBtn.classList.add('active'); }
+    selectedSignupPlan = plan;
+  };
+
+  window.openBillingModal = function openBillingModal(plan) {
+    showAuth('signup');
+  };
   window.closeAuth = closeAuth;
 </script>
 <script>
