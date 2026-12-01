@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kirengaisaac.github.io/sitemap.xml
+Sitemap: https://isaacranty.github.io/kirenga-blog-website/sitemap.xml
 
 Disallow: /sw.js
 Disallow: /manifest.json
