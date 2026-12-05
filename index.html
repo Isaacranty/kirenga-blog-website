@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- ── GOOGLE ANALYTICS (G-2TN2Z5P9YP) ── -->
@@ -7958,6 +7958,48 @@ if (!ENABLED_PROVIDERS.length) {
   });
 }
 
+</script>
+<!-- ══ FLOATING AI ASSISTANT CHATBOT ══ -->
+<div id="ai-chat-widget" style="position:fixed;bottom:24px;left:24px;z-index:998;font-family:inherit;">
+  <button onclick="toggleAiChat()" style="background:var(--blue,#3b82f6);color:#fff;border:none;width:50px;height:50px;border-radius:50%;box-shadow:0 4px 16px rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;" title="Chat with Kirenga AI">🤖</button>
+  <div id="ai-chat-box" hidden style="position:absolute;bottom:65px;left:0;width:320px;height:420px;background:var(--surface,#102240);border:1px solid var(--border,#1a3558);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,0.4);display:flex;flex-direction:column;overflow:hidden;">
+    <div style="background:var(--navy,#0a1628);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
+      <strong style="color:var(--text,#f8f9fc);font-size:0.9rem;">🤖 Kirenga AI Assistant</strong>
+      <button onclick="toggleAiChat()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;">✕</button>
+    </div>
+    <div id="ai-chat-messages" style="flex:1;padding:12px;overflow-y:auto;font-size:0.85rem;display:flex;flex-direction:column;gap:8px;color:var(--text);">
+      <div style="background:var(--bg);padding:8px 12px;border-radius:10px;max-width:85%;">Hello! I'm Kirenga's AI assistant. Ask me anything about Linux, web development, or hiring Kirenga Isaac!</div>
+    </div>
+    <div style="padding:10px;border-top:1px solid var(--border);display:flex;gap:6px;background:var(--navy);">
+      <input type="text" id="ai-chat-input" placeholder="Ask a question..." style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font-size:0.85rem;" onkeydown="if(event.key==='Enter')sendAiMessage()">
+      <button onclick="sendAiMessage()" style="background:var(--blue);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:0.85rem;">Send</button>
+    </div>
+  </div>
+</div>
+<script>
+  function toggleAiChat() {
+    const box = document.getElementById('ai-chat-box');
+    if (box) box.hidden = !box.hidden;
+  }
+  function sendAiMessage() {
+    const input = document.getElementById('ai-chat-input');
+    const msg = input ? input.value.trim() : '';
+    if (!msg) return;
+    const chat = document.getElementById('ai-chat-messages');
+    chat.innerHTML += '<div style="background:var(--blue);color:#fff;padding:8px 12px;border-radius:10px;max-width:85%;align-self:flex-end;">' + escapeHTML(msg) + '</div>';
+    input.value = '';
+    setTimeout(() => {
+      let reply = "That's a great question! Kirenga Isaac specializes in Linux systems, web applications, and network security. You can book a consultation or send a message via the contact form!";
+      const lower = msg.toLowerCase();
+      if (lower.includes('contact') || lower.includes('hire') || lower.includes('email')) reply = "You can reach Kirenga Isaac at kirengaisaac@gmail.com or via WhatsApp at +256 743 836 859.";
+      else if (lower.includes('linux') || lower.includes('server')) reply = "Kirenga has extensive experience in Ubuntu/Debian server hardening, UFW firewalls, and SSH configuration.";
+      else if (lower.includes('price') || lower.includes('cost')) reply = "Pricing depends on the scope of your project. Check the pricing section on the portfolio or book a 30-min consultation via Calendly!";
+      chat.innerHTML += '<div style="background:var(--bg);padding:8px 12px;border-radius:10px;max-width:85%;">' + escapeHTML(reply) + '</div>';
+      chat.scrollTop = chat.scrollHeight;
+    }, 600);
+  }
+  window.toggleAiChat = toggleAiChat;
+  window.sendAiMessage = sendAiMessage;
 </script>
 </body>
 </html>
