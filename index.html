@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- ── GOOGLE ANALYTICS (G-2TN2Z5P9YP) ── -->
@@ -7963,72 +7963,6 @@ if (!ENABLED_PROVIDERS.length) {
 <!-- ══ REAL-TIME INTELLIGENT AI ASSISTANT CHATBOT ══ -->
 
 <!-- ══ COLLAPSIBLE KIRENGA AI ASSISTANT CHATBOT ══ -->
-<div id="ai-chat-widget" style="position:fixed;bottom:24px;left:24px;z-index:9998;font-family:inherit;">
-  <!-- Floating Trigger Button -->
-  <button id="ai-chat-toggle-btn" onclick="toggleAiChat()" style="background:var(--blue,#3b82f6);color:#fff;border:none;width:52px;height:52px;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,0.35);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='none'" title="Chat with Kirenga AI">🤖</button>
-  
-  <!-- Chat Window Box -->
-  <div id="ai-chat-box" style="position:absolute;bottom:68px;left:0;width:340px;height:460px;background:var(--surface,#102240);border:1px solid var(--border,#1a3558);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,0.45);display:none;flex-direction:column;overflow:hidden;">
-    <div style="background:var(--navy,#0a1628);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span style="font-size:1.2rem;">🤖</span>
-        <div>
-          <strong style="color:var(--text,#f8f9fc);font-size:0.9rem;display:block;line-height:1.2;">Kirenga AI</strong>
-          <span style="font-size:0.72rem;color:var(--green,#10b981);display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;background:var(--green,#10b981);border-radius:50%;display:inline-block;"></span> Online</span>
-        </div>
-      </div>
-      <!-- Explicit Close / Minimize Button -->
-      <button onclick="toggleAiChat()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;font-weight:700;padding:4px 8px;" title="Close Chat">✕</button>
-    </div>
-    <div id="ai-chat-messages" style="flex:1;padding:14px;overflow-y:auto;font-size:0.85rem;display:flex;flex-direction:column;gap:10px;color:var(--text);">
-      <div style="background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.4;">👋 Hello! I'm Kirenga's AI assistant. Ask me anything about Linux, web development, or hiring Kirenga Isaac!</div>
-    </div>
-    <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:6px;background:var(--navy);">
-      <input type="text" id="ai-chat-input" placeholder="Ask a question..." style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 12px;color:var(--text);font-size:0.85rem;outline:none;" onkeydown="if(event.key==='Enter')sendAiMessage()">
-      <button onclick="sendAiMessage()" style="background:var(--blue);color:#fff;border:none;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:0.85rem;">Send</button>
-    </div>
-  </div>
-</div>
-<script>
-  function toggleAiChat() {
-    const box = document.getElementById('ai-chat-box');
-    if (!box) return;
-    const isHidden = box.style.display === 'none' || box.style.display === '';
-    box.style.display = isHidden ? 'flex' : 'none';
-    if (isHidden) {
-      document.getElementById('ai-chat-input')?.focus();
-    }
-  }
-  function sendAiMessage() {
-    const input = document.getElementById('ai-chat-input');
-    const msg = input ? input.value.trim() : '';
-    if (!msg) return;
-    const chat = document.getElementById('ai-chat-messages');
-    chat.innerHTML += '<div style=\"background:var(--blue);color:#fff;padding:9px 14px;border-radius:12px;max-width:85%;align-self:flex-end;line-height:1.4;\">' + escapeHTML(msg) + '</div>';
-    input.value = '';
-    chat.scrollTop = chat.scrollHeight;
 
-    const typingId = 'typing-' + Date.now();
-    chat.innerHTML += '<div id=\"' + typingId + '\" style=\"background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;color:var(--muted);font-style:italic;\">Kirenga AI is thinking...</div>';
-    chat.scrollTop = chat.scrollHeight;
-
-    setTimeout(() => {
-      document.getElementById(typingId)?.remove();
-      let reply = "That's a great question! Kirenga Isaac specializes in Linux systems, web applications, and network security. You can book a consultation or send a message via the contact form!";
-      const lower = msg.toLowerCase();
-      if (lower.includes('contact') || lower.includes('hire') || lower.includes('email') || lower.includes('whatsapp')) {
-        reply = "You can reach Kirenga Isaac at kirengaisaac@gmail.com or WhatsApp +256 743 836 859.";
-      } else if (lower.includes('linux') || lower.includes('server')) {
-        reply = "Kirenga has extensive experience in Ubuntu/Debian server hardening, UFW firewalls, and SSH configuration.";
-      } else if (lower.includes('price') || lower.includes('cost')) {
-        reply = "Pricing depends on your project scope. Check the pricing section on the portfolio or book a 30-min consultation via Calendly!";
-      }
-      chat.innerHTML += '<div style=\"background:var(--bg);padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.4;color:var(--text);\">' + escapeHTML(reply) + '</div>';
-      chat.scrollTop = chat.scrollHeight;
-    }, 600);
-  }
-  window.toggleAiChat = toggleAiChat;
-  window.sendAiMessage = sendAiMessage;
-</script>
 </body>
 </html>
