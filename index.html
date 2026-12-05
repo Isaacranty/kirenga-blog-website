@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- ── GOOGLE ANALYTICS (G-2TN2Z5P9YP) ── -->
@@ -7767,7 +7767,7 @@ s0.parentNode.insertBefore(s1,s0);
 // Add a provider here ONLY after enabling it in Supabase, e.g. ['google', 'github']
 var ENABLED_PROVIDERS = ['google', 'github'];
 
-let sbAuth = null;
+var currentUser = null;`nlet sbAuth = null;
 try {
   if (window.supabase && typeof window.supabase.createClient === 'function') {
     sbAuth = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
