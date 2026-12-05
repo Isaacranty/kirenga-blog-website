@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- ── GOOGLE ANALYTICS (G-2TN2Z5P9YP) ── -->
@@ -7767,7 +7767,8 @@ s0.parentNode.insertBefore(s1,s0);
 // Add a provider here ONLY after enabling it in Supabase, e.g. ['google', 'github']
 var ENABLED_PROVIDERS = ['google', 'github'];
 
-var currentUser = null;`nlet sbAuth = null;
+var currentUser = null;
+let sbAuth = null;
 try {
   if (window.supabase && typeof window.supabase.createClient === 'function') {
     sbAuth = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -7844,7 +7845,7 @@ function applySession(session) {
 }
 
 sbAuth.auth.onAuthStateChange((event, session) => {
-  SB.headers.Authorization = `Bearer ${session ? session.access_token : SUPABASE_ANON_KEY}`;
+  if (sbAuth && sbAuth.auth) {\n  sbAuth.auth.onAuthStateChange((event, session) => {\n    SB.headers.Authorization = Bearer ;
   // setTimeout avoids a Supabase deadlock inside this callback
   setTimeout(async () => {
     if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
