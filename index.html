@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <!-- ── GOOGLE ANALYTICS (G-2TN2Z5P9YP) ── -->
@@ -2914,7 +2914,13 @@
       <li><a href="#" onclick="showAuth('login');return false;" style="color:var(--white);font-weight:600;margin-left:6px;font-size:0.85rem;">Sign In</a></li>
       <li><a href="#" onclick="showAuth('signup');return false;" class="nav-cta" style="background:var(--gold);color:var(--navy);font-weight:700;margin-left:4px;font-size:0.85rem;">Sign Up</a></li>
   </ul>
-  <div style="display:flex;align-items:center;gap:6px;">
+  <div class="theme-picker-wrap" title="Choose accent color" style="display:flex;gap:6px;align-items:center;margin-left:10px;margin-right:10px;">
+  <button style="width:14px;height:14px;border-radius:50%;background:#c9a84c;border:none;cursor:pointer;" onclick="setAccentColor('#c9a84c','#e8c97a')" title="Gold"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#3b82f6;border:none;cursor:pointer;" onclick="setAccentColor('#3b82f6','#60a5fa')" title="Blue"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#10b981;border:none;cursor:pointer;" onclick="setAccentColor('#10b981','#34d399')" title="Emerald"></button>
+  <button style="width:14px;height:14px;border-radius:50%;background:#8b5cf6;border:none;cursor:pointer;" onclick="setAccentColor('#8b5cf6','#a78bfa')" title="Purple"></button>
+</div>
+<div style="display:flex;align-items:center;gap:6px;">
     <!-- Theme colour dots -->
     <div class="theme-picker-wrap" title="Choose accent colour">
       <button class="theme-color-btn active" style="background:#c9a84c;" onclick="setAccentColor('#c9a84c','#e8c97a',this)" title="Gold"></button>
